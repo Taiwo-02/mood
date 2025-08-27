@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+    <input type="text" id="display" >
+    <div class="button">
+        <div class="clock" id="clock     "></div> 
+        <button onclick="clearDisplay()">c</button>
+        <button onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('%')">%</button>
+        <!-- <button onclick="deleteLast()"></button> -->
+          
+        <button onclick="appendValue('*')">*</button>
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('-')">-</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('+')">+</button>
+        <button onclick="appendValue('1')">1</button>
+
+        
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('<')"><</button>
+        <button onclick="appendValue('>')">></button>
+        <button class="zero" onclick="appendValue('0')">0</button>
+  
+        <button onclick="appendValue('.')">.</button>
+        <button class="equal" onclick="calculateResult()">=</button>
+      
+    </div>
+    </div>
+
+    <script> 
+    let display = document.getElementById("display");
+        function appendValue(value){
+            display.value += value;
+        }
+        function clearDisplay() {
+            display.value ="";
+        }
+        function calculateResult(){ try { 
+            display.value = eval(display.value);
+        } catch {
+            display.value = "Error"
+        }
+    } 
+    function updateClock(){
+        const now = Date();
+        let h = string(now.getHours()).padStart(2, '0');
+        let m = string(now.getMinutes()).padStart(2, '0');
+        let s = string(now.getSeconds()).padStart(2, '0');
+        document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    
+    </script>
+</body>
+</html>
